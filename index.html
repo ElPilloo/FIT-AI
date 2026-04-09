@@ -1,0 +1,689 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#07090a;--s1:#0d1117;--s2:#131920;--s3:#1a2330;
+--g:#39d96a;--g2:#28b855;--gd:rgba(57,217,106,0.12);--gb:rgba(57,217,106,0.22);
+--o:#f07540;--od:rgba(240,117,64,0.12);--ob:rgba(240,117,64,0.22);
+--b:#3a9bdc;--bd:rgba(58,155,220,0.12);
+--tx:#e2eee8;--mx:#8aaa94;--brd:rgba(255,255,255,0.07);--brd2:rgba(57,217,106,0.18);
+--r:10px;--font:'Syne',sans-serif;--body:'DM Sans',sans-serif;
+}
+body{background:var(--bg);color:var(--tx);font-family:var(--body);font-size:13px;min-height:100vh}
+button{cursor:pointer;font-family:var(--body)}
+
+/* ─── LAYOUT ─── */
+.app{display:grid;grid-template-columns:200px 1fr;grid-template-rows:52px 1fr;min-height:100vh}
+.topbar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:rgba(7,9,10,0.95);border-bottom:1px solid var(--brd);position:sticky;top:0;z-index:50}
+.logo{font-family:var(--font);font-size:18px;font-weight:800;display:flex;align-items:center;gap:7px}
+.pulse{width:7px;height:7px;background:var(--g);border-radius:50%;animation:pls 2s ease-in-out infinite}
+@keyframes pls{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.top-right{display:flex;align-items:center;gap:10px}
+.notif-btn{background:var(--s1);border:1px solid var(--brd);border-radius:8px;padding:6px 10px;color:var(--mx);font-size:11px;display:flex;align-items:center;gap:5px;transition:.2s}
+.notif-btn:hover{border-color:var(--brd2);color:var(--g)}
+.avatar-sm{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#1a4a2a,var(--g2));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--g);border:1.5px solid var(--brd2)}
+
+/* ─── SIDEBAR ─── */
+.sidebar{background:var(--s1);border-right:1px solid var(--brd);padding:16px 10px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+.sb-section{font-size:9px;letter-spacing:.1em;color:var(--mx);padding:10px 8px 4px;opacity:.6}
+.sb-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;color:var(--mx);transition:.15s;border:1px solid transparent}
+.sb-item:hover{background:rgba(255,255,255,0.04);color:var(--tx)}
+.sb-item.active{background:var(--gd);color:var(--g);border-color:var(--brd2)}
+.sb-item svg{width:15px;height:15px;flex-shrink:0}
+.sb-item span{font-size:12px;font-weight:500}
+.sb-badge{margin-left:auto;background:var(--g);color:#060c08;font-size:9px;font-weight:700;padding:1px 6px;border-radius:10px}
+.sb-profile{background:var(--gd);border:1px solid var(--brd2);border-radius:10px;padding:10px;margin-bottom:12px}
+.sb-prof-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sb-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#1a4a2a,var(--g2));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--g);flex-shrink:0}
+.sb-name{font-size:12px;font-weight:600}
+.sb-plan{font-size:9px;color:var(--g);background:rgba(57,217,106,0.1);padding:1px 7px;border-radius:4px;display:inline-block;margin-top:2px}
+.xp-bar-wrap{height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.xp-bar-fill{height:100%;background:var(--g);border-radius:2px;width:72%}
+.xp-label{display:flex;justify-content:space-between;font-size:9px;color:var(--mx);margin-top:4px}
+
+/* ─── MAIN ─── */
+.main{overflow-y:auto;background:var(--bg)}
+.page{display:none;padding:20px}
+.page.active{display:block}
+
+/* ─── DASHBOARD PAGE ─── */
+.dash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.dash-title{font-family:var(--font);font-size:20px;font-weight:800}
+.dash-title span{color:var(--g)}
+.dash-date{font-size:11px;color:var(--mx);background:var(--s2);padding:5px 12px;border-radius:7px;border:1px solid var(--brd)}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--s1);border:1px solid var(--brd);border-radius:var(--r);padding:14px}
+.kpi.hi{border-color:var(--brd2)}
+.kpi-label{font-size:9px;letter-spacing:.08em;color:var(--mx);margin-bottom:6px}
+.kpi-val{font-family:var(--font);font-size:26px;font-weight:800;line-height:1}
+.kpi-val.g{color:var(--g)}.kpi-val.o{color:var(--o)}.kpi-val.b{color:var(--b)}
+.kpi-sub{font-size:10px;color:var(--mx);margin-top:5px;display:flex;align-items:center;gap:4px}
+.up{color:var(--g);font-size:10px}.dn{color:var(--o);font-size:10px}
+.mid-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.card{background:var(--s1);border:1px solid var(--brd);border-radius:var(--r);padding:16px}
+.card.span2{grid-column:span 2}
+.card-title{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--mx);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.card-title .g{color:var(--g)}
+.mini-dot{width:6px;height:6px;background:var(--g);border-radius:50%;animation:pls 1.5s ease-in-out infinite}
+
+/* PROGRESS RINGS */
+.rings-wrap{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.ring-item{display:flex;flex-direction:column;align-items:center;gap:6px}
+.ring-label{font-size:10px;color:var(--mx);text-align:center}
+.ring-val{font-size:11px;font-weight:600}
+
+/* WEEKLY BAR CHART */
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:80px;margin-top:4px}
+.bar-col{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
+.bar{border-radius:4px 4px 0 0;width:100%;min-height:4px;transition:.3s}
+.bar.active-day{background:var(--g)}
+.bar.rest{background:rgba(255,255,255,.07)}
+.bar.light{background:var(--o);opacity:.6}
+.bar-day{font-size:9px;color:var(--mx)}
+
+/* AI CARD */
+.ai-card{background:var(--s2);border:1px solid var(--brd2);border-radius:var(--r);padding:14px}
+.ai-head{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.ai-badge{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--g);background:var(--gd);padding:3px 8px;border-radius:4px;border:1px solid var(--brd2)}
+.ai-text{font-size:12px;color:var(--mx);line-height:1.6}
+.ai-tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.ai-tag{font-size:10px;padding:3px 9px;border-radius:5px;border:1px solid}
+.ai-tag.g{color:var(--g);border-color:var(--brd2);background:var(--gd)}
+.ai-tag.o{color:var(--o);border-color:var(--ob);background:var(--od)}
+
+/* MACROS */
+.macro-list{display:flex;flex-direction:column;gap:10px}
+.macro-row{display:flex;flex-direction:column;gap:4px}
+.macro-head{display:flex;justify-content:space-between;font-size:11px}
+.macro-name{color:var(--mx)}.macro-nums{font-weight:600}
+.prog-track{height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px}
+
+/* NEXT WORKOUT MINI */
+.next-workout{display:flex;flex-direction:column;gap:6px}
+.nw-exercise{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:var(--s2);border-radius:7px;border:1px solid var(--brd)}
+.nw-name{font-size:12px;font-weight:500}
+.nw-sets{font-size:10px;color:var(--mx)}
+.nw-tag{font-size:9px;padding:2px 7px;border-radius:4px}
+
+/* ─── RUTINAS PAGE ─── */
+.rut-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.rut-tab{padding:7px 16px;border-radius:8px;border:1px solid var(--brd);background:transparent;color:var(--mx);font-size:12px;font-weight:500;transition:.15s}
+.rut-tab.active{background:var(--g);color:#060c08;border-color:var(--g)}
+.rut-tab:hover:not(.active){border-color:var(--brd2);color:var(--tx)}
+.rut-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.rut-card{background:var(--s1);border:1px solid var(--brd);border-radius:12px;overflow:hidden;transition:.2s;cursor:pointer}
+.rut-card:hover{border-color:var(--brd2);transform:translateY(-2px)}
+.rut-card.active-rut{border-color:var(--g)}
+.rut-header{padding:14px 14px 10px;position:relative}
+.rut-badge{font-size:9px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:8px}
+.rut-badge.fuerza{background:var(--od);color:var(--o);border:1px solid var(--ob)}
+.rut-badge.cardio{background:var(--bd);color:var(--b);border:1px solid rgba(58,155,220,.3)}
+.rut-badge.hiit{background:rgba(220,50,80,.1);color:#e05070;border:1px solid rgba(220,50,80,.2)}
+.rut-badge.fullb{background:var(--gd);color:var(--g);border:1px solid var(--brd2)}
+.rut-name{font-family:var(--font);font-size:15px;font-weight:700;margin-bottom:4px}
+.rut-sub{font-size:11px;color:var(--mx)}
+.rut-meta{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.rut-pill{font-size:10px;color:var(--mx);background:var(--s2);padding:3px 8px;border-radius:5px;display:flex;align-items:center;gap:4px}
+.rut-body{border-top:1px solid var(--brd);padding:12px 14px}
+.ex-row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.ex-row:last-child{border:none}
+.ex-info{display:flex;align-items:center;gap:8px}
+.ex-num{width:20px;height:20px;border-radius:50%;background:var(--s2);border:1px solid var(--brd);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--mx);flex-shrink:0}
+.ex-name{font-size:12px;font-weight:500}
+.ex-muscle{font-size:10px;color:var(--mx)}
+.ex-config{text-align:right}
+.ex-sets{font-size:12px;font-weight:600;color:var(--g)}
+.ex-rest{font-size:10px;color:var(--mx)}
+.start-btn{width:100%;margin-top:12px;padding:9px;background:var(--g);color:#060c08;border:none;border-radius:8px;font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.03em;transition:.2s}
+.start-btn:hover{background:var(--g2)}
+.start-btn.outline{background:transparent;color:var(--tx);border:1px solid var(--brd)}
+.start-btn.outline:hover{border-color:var(--brd2)}
+
+/* DETAIL PANEL */
+.detail-panel{background:var(--s1);border:1px solid var(--brd2);border-radius:12px;padding:18px;margin-top:4px}
+.dp-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.dp-title{font-family:var(--font);font-size:17px;font-weight:800}
+.dp-close{background:var(--s2);border:1px solid var(--brd);color:var(--mx);padding:4px 10px;border-radius:6px;font-size:11px}
+.dp-close:hover{color:var(--tx);border-color:var(--brd2)}
+.dp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.dp-stat{background:var(--s2);border-radius:8px;padding:10px;text-align:center}
+.dp-stat-val{font-family:var(--font);font-size:16px;font-weight:800}
+.dp-stat-val.g{color:var(--g)}.dp-stat-val.o{color:var(--o)}
+.dp-stat-label{font-size:9px;color:var(--mx);margin-top:2px}
+.ex-detail-row{display:grid;grid-template-columns:24px 1fr auto auto auto;align-items:center;gap:10px;padding:8px 10px;background:var(--s2);border-radius:8px;margin-bottom:6px;border:1px solid var(--brd)}
+.edr-num{font-size:11px;font-weight:700;color:var(--mx);text-align:center}
+.edr-name{font-size:12px;font-weight:600}
+.edr-muscle{font-size:10px;color:var(--mx)}
+.edr-chip{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:600;white-space:nowrap}
+.edr-chip.g{background:var(--gd);color:var(--g)}
+.edr-chip.o{background:var(--od);color:var(--o)}
+.edr-chip.b{background:var(--bd);color:var(--b)}
+.edr-sets{font-size:12px;font-weight:700;color:var(--g);min-width:36px;text-align:right}
+.edr-rest{font-size:10px;color:var(--mx);min-width:36px;text-align:right}
+.ai-adjust{background:var(--s2);border:1px solid var(--brd2);border-radius:8px;padding:12px;margin-top:10px}
+.ai-adj-head{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:11px;font-weight:600;color:var(--g)}
+.ai-adj-body{font-size:11px;color:var(--mx);line-height:1.6}
+
+/* ─── PROGRESO PAGE ─── */
+.prog-header-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.prog-kpi{background:var(--s1);border:1px solid var(--brd);border-radius:var(--r);padding:14px;text-align:center}
+.prog-kpi-val{font-family:var(--font);font-size:22px;font-weight:800}
+.prog-kpi-label{font-size:10px;color:var(--mx);margin-top:3px}
+.prog-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prog-card{background:var(--s1);border:1px solid var(--brd);border-radius:var(--r);padding:16px}
+.prog-card.full{grid-column:span 2}
+.months-chart{display:flex;align-items:flex-end;gap:4px;height:100px;margin-top:8px}
+.mc-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.mc-bar{width:100%;border-radius:4px 4px 0 0;min-height:3px}
+.mc-label{font-size:8px;color:var(--mx)}
+.stat-table{width:100%;border-collapse:collapse;margin-top:8px}
+.stat-table th{font-size:9px;letter-spacing:.06em;color:var(--mx);padding:5px 8px;text-align:left;border-bottom:1px solid var(--brd)}
+.stat-table td{font-size:11px;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.03)}
+.stat-table tr:last-child td{border:none}
+.change-pos{color:var(--g);font-size:10px;font-weight:600}
+.change-neg{color:var(--o);font-size:10px;font-weight:600}
+
+/* ─── NUTRICION PAGE ─── */
+.nut-header{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.nut-ring-card{background:var(--s1);border:1px solid var(--brd);border-radius:var(--r);padding:16px;display:flex;gap:16px;align-items:center}
+.nut-macros-card{background:var(--s1);border:1px solid var(--brd);border-radius:var(--r);padding:16px}
+.big-ring{position:relative;width:100px;height:100px;flex-shrink:0}
+.big-ring svg{width:100%;height:100%}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-center-val{font-family:var(--font);font-size:18px;font-weight:800;line-height:1}
+.ring-center-label{font-size:9px;color:var(--mx)}
+.macro-legend{display:flex;flex-direction:column;gap:7px}
+.mac-item{display:flex;align-items:center;gap:7px}
+.mac-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.mac-info{font-size:11px}.mac-info span{color:var(--mx)}
+.meal-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.meal-card{background:var(--s2);border:1px solid var(--brd);border-radius:8px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between}
+.meal-info .meal-name{font-size:12px;font-weight:600}
+.meal-info .meal-time{font-size:10px;color:var(--mx)}
+.meal-macros{display:flex;gap:8px}
+.meal-macro{text-align:center;font-size:10px;color:var(--mx)}
+.meal-macro strong{display:block;font-size:12px;font-weight:700;color:var(--tx)}
+.meal-kcal{font-family:var(--font);font-size:14px;font-weight:800;color:var(--g)}
+.add-meal-btn{width:100%;padding:8px;background:transparent;border:1px dashed var(--brd2);border-radius:8px;color:var(--g);font-size:12px;margin-top:8px;transition:.2s}
+.add-meal-btn:hover{background:var(--gd)}
+
+/* ─── WEARABLES PAGE ─── */
+.wear-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.wear-card{background:var(--s1);border:1px solid var(--brd);border-radius:12px;padding:16px;text-align:center}
+.wear-card.connected{border-color:var(--brd2)}
+.wear-icon{font-size:28px;margin-bottom:8px}
+.wear-name{font-family:var(--font);font-size:13px;font-weight:700;margin-bottom:4px}
+.wear-status{font-size:10px;display:flex;align-items:center;justify-content:center;gap:4px}
+.status-dot{width:6px;height:6px;border-radius:50%}
+.status-dot.on{background:var(--g);animation:pls 2s ease-in-out infinite}
+.status-dot.off{background:var(--mx)}
+.wear-sync{font-size:10px;color:var(--mx);margin-top:6px}
+.wear-connect-btn{width:100%;margin-top:10px;padding:6px;border-radius:6px;font-size:11px;font-weight:600;border:1px solid;transition:.2s}
+.wear-connect-btn.connected{background:var(--gd);color:var(--g);border-color:var(--brd2)}
+.wear-connect-btn.disconnected{background:transparent;color:var(--mx);border-color:var(--brd)}
+.wear-connect-btn.disconnected:hover{border-color:var(--brd2);color:var(--g)}
+.metrics-live{background:var(--s1);border:1px solid var(--brd);border-radius:12px;padding:16px}
+.live-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.live-item{background:var(--s2);border-radius:8px;padding:10px;text-align:center}
+.live-val{font-family:var(--font);font-size:18px;font-weight:800}
+.live-label{font-size:9px;color:var(--mx);margin-top:3px}
+.live-source{font-size:8px;color:var(--mx);margin-top:2px;opacity:.6}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px}
+</style>
+
+<div class="app">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo"><span class="pulse"></span>FitAI</div>
+  <div class="top-right">
+    <button class="notif-btn">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M8 2a5 5 0 0 1 5 5v3l1.5 2h-13L3 10V7a5 5 0 0 1 5-5z" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 13.5a1.5 1.5 0 0 0 3 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      3 nuevas
+    </button>
+    <div class="avatar-sm">AM</div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sb-profile">
+    <div class="sb-prof-top">
+      <div class="sb-av">AM</div>
+      <div><div class="sb-name">Alejandro M.</div><div class="sb-plan">PRO</div></div>
+    </div>
+    <div class="xp-bar-wrap"><div class="xp-bar-fill"></div></div>
+    <div class="xp-label"><span>Nivel 12</span><span>720 / 1000 XP</span></div>
+  </div>
+
+  <div class="sb-section">PRINCIPAL</div>
+  <div class="sb-item active" onclick="showPage('dashboard',this)">
+    <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>
+    <span>Dashboard</span>
+  </div>
+  <div class="sb-item" onclick="showPage('rutinas',this)">
+    <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h2M11 8h2M5 8a3 3 0 0 1 6 0M5 8a3 3 0 0 0 6 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span>Rutinas</span><span class="sb-badge">3</span>
+  </div>
+  <div class="sb-item" onclick="showPage('progreso',this)">
+    <svg viewBox="0 0 16 16" fill="none"><path d="M2 12l3-4 3 2 3-5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Progreso</span>
+  </div>
+  <div class="sb-item" onclick="showPage('nutricion',this)">
+    <svg viewBox="0 0 16 16" fill="none"><path d="M8 2c-2.2 0-4 1.8-4 4 0 1.5.8 2.8 2 3.5V13h4V9.5c1.2-.7 2-2 2-3.5 0-2.2-1.8-4-4-4z" stroke="currentColor" stroke-width="1.5"/></svg>
+    <span>Nutrición</span>
+  </div>
+  <div class="sb-item" onclick="showPage('wearables',this)">
+    <svg viewBox="0 0 16 16" fill="none"><rect x="5" y="2" width="6" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3l1.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span>Wearables</span>
+  </div>
+
+  <div class="sb-section">CUENTA</div>
+  <div class="sb-item" onclick="showPage('perfil',this)">
+    <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 13c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span>Perfil</span>
+  </div>
+</div>
+
+<!-- ════════════════════════ DASHBOARD ════════════════════════ -->
+<div class="main">
+<div id="page-dashboard" class="page active">
+  <div class="dash-header">
+    <div class="dash-title">Buen día, <span>Alejandro</span> 💪</div>
+    <div class="dash-date" id="live-date">Cargando...</div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi hi"><div class="kpi-label">CALORÍAS HOY</div><div class="kpi-val g">1,840</div><div class="kpi-sub"><span class="up">↑4%</span> vs ayer</div></div>
+    <div class="kpi"><div class="kpi-label">PASOS</div><div class="kpi-val">8,240</div><div class="kpi-sub">Meta: 10,000</div></div>
+    <div class="kpi"><div class="kpi-label">FC ACTUAL</div><div class="kpi-val b">72 bpm</div><div class="kpi-sub">Zona reposo</div></div>
+    <div class="kpi"><div class="kpi-label">CARGA SEMANA</div><div class="kpi-val o">72%</div><div class="kpi-sub">Nivel óptimo</div></div>
+  </div>
+
+  <div class="mid-row">
+    <div class="card">
+      <div class="card-title">Actividad semanal<span class="g" style="font-size:10px">5/7 días</span></div>
+      <div class="bar-chart">
+        <div class="bar-col"><div class="bar active-day" style="height:70%"></div><div class="bar-day">L</div></div>
+        <div class="bar-col"><div class="bar active-day" style="height:90%"></div><div class="bar-day">M</div></div>
+        <div class="bar-col"><div class="bar light" style="height:40%"></div><div class="bar-day">X</div></div>
+        <div class="bar-col"><div class="bar active-day" style="height:80%"></div><div class="bar-day">J</div></div>
+        <div class="bar-col"><div class="bar active-day" style="height:65%"></div><div class="bar-day">V</div></div>
+        <div class="bar-col"><div class="bar rest" style="height:20%"></div><div class="bar-day">S</div></div>
+        <div class="bar-col"><div class="bar rest" style="height:10%"></div><div class="bar-day">D</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Macros de hoy<span><span class="mini-dot"></span></span></div>
+      <div class="macro-list">
+        <div class="macro-row"><div class="macro-head"><span class="macro-name">Proteína</span><span class="macro-nums" style="color:var(--g)">164 / 200g</span></div><div class="prog-track"><div class="prog-fill" style="width:82%;background:var(--g)"></div></div></div>
+        <div class="macro-row"><div class="macro-head"><span class="macro-name">Carbos</span><span class="macro-nums" style="color:var(--b)">210 / 250g</span></div><div class="prog-track"><div class="prog-fill" style="width:84%;background:var(--b)"></div></div></div>
+        <div class="macro-row"><div class="macro-head"><span class="macro-name">Grasas</span><span class="macro-nums" style="color:var(--o)">52 / 70g</span></div><div class="prog-track"><div class="prog-fill" style="width:74%;background:var(--o)"></div></div></div>
+        <div class="macro-row"><div class="macro-head"><span class="macro-name">Hidratación</span><span class="macro-nums">1.8 / 2.5L</span></div><div class="prog-track"><div class="prog-fill" style="width:72%;background:rgba(58,155,220,.6)"></div></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Próxima rutina</div>
+      <div class="next-workout">
+        <div style="font-size:12px;font-weight:600;margin-bottom:4px;color:var(--o)">Pecho + Tríceps · Hoy 18:00</div>
+        <div class="nw-exercise"><div><div class="nw-name">Press banca</div><div class="nw-sets">4 × 8 · 80kg</div></div><span class="nw-tag" style="background:var(--gd);color:var(--g);border:none">Principal</span></div>
+        <div class="nw-exercise"><div><div class="nw-name">Aperturas cable</div><div class="nw-sets">3 × 12 · 15kg</div></div></div>
+        <div class="nw-exercise"><div><div class="nw-name">Fondos pecho</div><div class="nw-sets">3 × fallo</div></div></div>
+        <button class="start-btn" onclick="showPage('rutinas',document.querySelector('[onclick*=rutinas]'))">Ver rutina completa →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ai-card">
+    <div class="ai-head"><span class="mini-dot"></span><span class="ai-badge">RECOMENDACIÓN IA</span></div>
+    <div class="ai-text">Tu HRV bajó 11% respecto al promedio de 7 días (64ms → 57ms) y dormiste 6.1h. El modelo detecta fatiga acumulada del bloque de hipertrofia. Hoy se recomienda sesión técnica de menor intensidad — tu pecho tiene 34h de recuperación desde el martes.</div>
+    <div class="ai-tags">
+      <span class="ai-tag g">Carga reducida -15%</span>
+      <span class="ai-tag g">Foco técnico</span>
+      <span class="ai-tag o">Evitar fallo muscular</span>
+      <span class="ai-tag o">Dormir +1h esta noche</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ RUTINAS ════════════════════════ -->
+<div id="page-rutinas" class="page">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <div><div style="font-family:var(--font);font-size:20px;font-weight:800">Mis Rutinas</div><div style="font-size:11px;color:var(--mx);margin-top:2px">3 rutinas activas · generadas por IA según tu perfil</div></div>
+    <button class="start-btn" style="width:auto;padding:8px 16px;font-size:11px" onclick="sendPrompt('Genera una nueva rutina personalizada para mí en FitAI basada en mis objetivos')">+ Nueva rutina IA ↗</button>
+  </div>
+
+  <div class="rut-tabs">
+    <button class="rut-tab active" onclick="filterRutinas('all',this)">Todas</button>
+    <button class="rut-tab" onclick="filterRutinas('fuerza',this)">Fuerza</button>
+    <button class="rut-tab" onclick="filterRutinas('cardio',this)">Cardio</button>
+    <button class="rut-tab" onclick="filterRutinas('hiit',this)">HIIT</button>
+  </div>
+
+  <div class="rut-grid" id="rut-grid">
+
+    <!-- RUTINA 1: FUERZA -->
+    <div class="rut-card active-rut" data-cat="fuerza" onclick="openDetail('r1')">
+      <div class="rut-header">
+        <div class="rut-badge fuerza">FUERZA</div>
+        <div class="rut-name">Pecho + Tríceps</div>
+        <div class="rut-sub">Hipertrofia · Bloque A / Semana 3</div>
+        <div class="rut-meta">
+          <span class="rut-pill"><svg width="10" height="10" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>65 min</span>
+          <span class="rut-pill">7 ejercicios</span>
+          <span class="rut-pill" style="color:var(--o)">Alta intensidad</span>
+        </div>
+      </div>
+      <div class="rut-body">
+        <div class="ex-row"><div class="ex-info"><div class="ex-num">1</div><div><div class="ex-name">Press banca plano</div><div class="ex-muscle">Pectoral mayor</div></div></div><div class="ex-config"><div class="ex-sets">4 × 8</div><div class="ex-rest">2 min</div></div></div>
+        <div class="ex-row"><div class="ex-info"><div class="ex-num">2</div><div><div class="ex-name">Press inclinado mancuernas</div><div class="ex-muscle">Pectoral superior</div></div></div><div class="ex-config"><div class="ex-sets">3 × 10</div><div class="ex-rest">90 s</div></div></div>
+        <div class="ex-row"><div class="ex-info"><div class="ex-num">3</div><div><div class="ex-name">Aperturas cable</div><div class="ex-muscle">Pectoral / aislamiento</div></div></div><div class="ex-config"><div class="ex-sets">3 × 12</div><div class="ex-rest">60 s</div></div></div>
+        <div class="ex-row"><div class="ex-info"><div class="ex-num">4</div><div><div class="ex-name">Fondos tríceps</div><div class="ex-muscle">Tríceps</div></div></div><div class="ex-config"><div class="ex-sets">3 × fallo</div><div class="ex-rest">90 s</div></div></div>
+        <button class="start-btn">▶ Iniciar rutina</button>
+      </div>
+    </div>
+
+    <!-- RUTINA 2: CARDIO -->
+    <div class="rut-card" data-cat="cardio" onclick="openDetail('r2')">
+      <div class="rut-header">
+        <div class="rut-badge cardio">CARDIO</div>
+        <div class="rut-name">Cardio Metabólico</div>
+        <div class="rut-sub">Quema grasa · Zona 2 + 3</div>
+        <div class="rut-meta">
+          <span class="rut-pill">45 min</span>
+          <span class="rut-pill">5 bloques</span>
+          <span class="rut-pill" style="color:var(--b)">Media intensidad</span>
+        </div>
+      </div>
+      <div class="rut-body">
+        <div class="ex-row"><div class="ex-info"><div class="ex-num">1</div><div><div class="ex-name">Caminata inclinada</div><div class="ex-muscle">Calentamiento 10 min</div></div></div><div class="ex-config"><div class="ex-sets" style="color:var(--b)">10 min</div><div class="ex-rest">6% inc.</div></div></div>
+        <div class="ex-row"><div class="ex-info"><div class="ex-num">2</div><div><div class="ex-name">Trote zona 2</div><div class="ex-muscle">130-145 bpm</div></div></div><div class="ex-config"><div class="ex-sets" style="color:var(--b)">20 min</div><div class="ex-rest">Continuo</div></div></div>
+        <div class="ex-row"><div class="ex-info"><div class="ex-num">3</div><div><div class="ex-name">Intervalos 1:1</div><div class="ex-muscle">30s sprint / 30s trot</div></div></div><div class="ex-config"><div class="ex-sets" style="color:var(--b)">10 min</div><div class="ex-rest">× 10</div></div></div>
+        <div class="ex-row"><div class="ex-info"><div class="ex-num">4</div><div><div class="ex-name">Enfriamiento</div><div class="ex-muscle">Vuelta calma</div></div></div><div class="ex-config"><div class="ex-sets" style="color:var(--b)">5 min</div><div class="ex-rest">Zona 1</div></div></div>
+        <button class="start-btn outline">▶ Iniciar rutina</button>
+      </div>
+    </div>
+
+    <!-- RUTINA 3: HIIT -->
+    <div class="rut-card" data-cat="hiit" onclick="openDetail('r3')">
+      <div class="rut-header">
+        <div class="rut-badge hiit">HIIT</div>
+        <div class="rut-name">Full Body HIIT</div>
+        <div class="rut-sub">Condicional · Sin equipamiento</div>
+        <div class="rut-meta">
+          <span class="rut-pill">30 min</span>
+          <span class="rut-pill">6 ejercicios</span>
+          <span class="rut-pill" style="color:#e05070">Muy alta intens.</span>
+        </div>
+      </div>
+      <div class="rut-body">
+        <div class="ex-row"><div class="ex-info"><div class="ex-num">1</div><div><div class="ex-name">Burpees con salto</div><div class="ex-muscle">Full body / cardiovascular</div></div></div><div class="ex-config"><div class="ex-sets" style="color:#e05070">40 s</div><div class="ex-rest">20 s rest</div></div></div>
+        <div class="ex-row"><div class="ex-info"><div class="ex-num">2</div><div><div class="ex-name">Mountain climbers</div><div class="ex-muscle">Core / caderas</div></div></div><div class="ex-config"><div class="ex-sets" style="color:#e05070">40 s</div><div class="ex-rest">20 s rest</div></div></div>
+        <div class="ex-row"><div class="ex-info"><div class="ex-num">3</div><div><div class="ex-name">Squat jumps</div><div class="ex-muscle">Cuádriceps / glúteos</div></div></div><div class="ex-config"><div class="ex-sets" style="color:#e05070">40 s</div><div class="ex-rest">20 s rest</div></div></div>
+        <div class="ex-row"><div class="ex-info"><div class="ex-num">4</div><div><div class="ex-name">Push-ups explosivos</div><div class="ex-muscle">Pecho / tríceps</div></div></div><div class="ex-config"><div class="ex-sets" style="color:#e05070">40 s</div><div class="ex-rest">20 s rest</div></div></div>
+        <button class="start-btn outline">▶ Iniciar rutina</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DETAIL PANEL -->
+  <div class="detail-panel" id="detail-r1" style="display:none">
+    <div class="dp-head"><div><div class="dp-title">Pecho + Tríceps — Detalle completo</div><div style="font-size:11px;color:var(--mx);margin-top:3px">Hipertrofia · Bloque A · Semana 3 de 6</div></div><button class="dp-close" onclick="closeDetail('r1')">✕ Cerrar</button></div>
+    <div class="dp-stats">
+      <div class="dp-stat"><div class="dp-stat-val g">7</div><div class="dp-stat-label">Ejercicios</div></div>
+      <div class="dp-stat"><div class="dp-stat-val">65</div><div class="dp-stat-label">Minutos</div></div>
+      <div class="dp-stat"><div class="dp-stat-val o">420</div><div class="dp-stat-label">Kcal est.</div></div>
+      <div class="dp-stat"><div class="dp-stat-val b">24</div><div class="dp-stat-label">Series tot.</div></div>
+    </div>
+    <div class="ex-detail-row"><span class="edr-num">1</span><div><div class="edr-name">Press banca plano</div><div class="edr-muscle">Pectoral mayor · esternal</div></div><span class="edr-chip g">Compuesto</span><span class="edr-sets">4 × 8</span><span class="edr-rest">2 min</span></div>
+    <div class="ex-detail-row"><span class="edr-num">2</span><div><div class="edr-name">Press inclinado mancuernas</div><div class="edr-muscle">Pectoral superior · clavicular</div></div><span class="edr-chip g">Compuesto</span><span class="edr-sets">3 × 10</span><span class="edr-rest">90 s</span></div>
+    <div class="ex-detail-row"><span class="edr-num">3</span><div><div class="edr-name">Aperturas cable cruzado</div><div class="edr-muscle">Pectoral · aislamiento</div></div><span class="edr-chip o">Aislado</span><span class="edr-sets">3 × 12</span><span class="edr-rest">60 s</span></div>
+    <div class="ex-detail-row"><span class="edr-num">4</span><div><div class="edr-name">Press declinado barra</div><div class="edr-muscle">Pectoral inferior</div></div><span class="edr-chip g">Compuesto</span><span class="edr-sets">3 × 10</span><span class="edr-rest">90 s</span></div>
+    <div class="ex-detail-row"><span class="edr-num">5</span><div><div class="edr-name">Fondos en paralelas</div><div class="edr-muscle">Tríceps · pecho inferior</div></div><span class="edr-chip g">Compuesto</span><span class="edr-sets">3 × fallo</span><span class="edr-rest">90 s</span></div>
+    <div class="ex-detail-row"><span class="edr-num">6</span><div><div class="edr-name">Extensión tríceps polea</div><div class="edr-muscle">Tríceps · aislamiento</div></div><span class="edr-chip o">Aislado</span><span class="edr-sets">3 × 15</span><span class="edr-rest">60 s</span></div>
+    <div class="ex-detail-row"><span class="edr-num">7</span><div><div class="edr-name">Patada tríceps mancuerna</div><div class="edr-muscle">Tríceps cabeza larga</div></div><span class="edr-chip o">Aislado</span><span class="edr-sets">2 × 15</span><span class="edr-rest">45 s</span></div>
+    <div class="ai-adjust"><div class="ai-adj-head"><span class="mini-dot"></span>Ajuste IA para hoy</div><div class="ai-adj-body">HRV reducido detectado. Se recomienda reducir el peso del press banca en un 10% (72 → 65kg) y omitir la última serie de fondos. Prioriza técnica sobre carga. Si el rendimiento mejora en las primeras 2 series, puedes retomar peso habitual.</div></div>
+    <button class="start-btn" style="margin-top:14px">▶ Iniciar sesión ahora</button>
+  </div>
+
+  <div class="detail-panel" id="detail-r2" style="display:none">
+    <div class="dp-head"><div><div class="dp-title">Cardio Metabólico — Detalle completo</div><div style="font-size:11px;color:var(--mx);margin-top:3px">Quema de grasa · Zona aeróbica 2-3</div></div><button class="dp-close" onclick="closeDetail('r2')">✕ Cerrar</button></div>
+    <div class="dp-stats">
+      <div class="dp-stat"><div class="dp-stat-val b">5</div><div class="dp-stat-label">Bloques</div></div>
+      <div class="dp-stat"><div class="dp-stat-val">45</div><div class="dp-stat-label">Minutos</div></div>
+      <div class="dp-stat"><div class="dp-stat-val o">320</div><div class="dp-stat-label">Kcal est.</div></div>
+      <div class="dp-stat"><div class="dp-stat-val b">145</div><div class="dp-stat-label">FC objetivo</div></div>
+    </div>
+    <div class="ex-detail-row"><span class="edr-num">1</span><div><div class="edr-name">Caminata inclinada</div><div class="edr-muscle">Calentamiento progresivo</div></div><span class="edr-chip b">Zona 1</span><span class="edr-sets">10 min</span><span class="edr-rest">6% inc.</span></div>
+    <div class="ex-detail-row"><span class="edr-num">2</span><div><div class="edr-name">Trote continuo zona 2</div><div class="edr-muscle">130-145 bpm · base aeróbica</div></div><span class="edr-chip b">Zona 2</span><span class="edr-sets">20 min</span><span class="edr-rest">Continuo</span></div>
+    <div class="ex-detail-row"><span class="edr-num">3</span><div><div class="edr-name">Intervalos 1:1 (sprint)</div><div class="edr-muscle">30s al 85% FCmax / 30s trote</div></div><span class="edr-chip o">Zona 3</span><span class="edr-sets">10 min</span><span class="edr-rest">× 10 rep.</span></div>
+    <div class="ex-detail-row"><span class="edr-num">4</span><div><div class="edr-name">Trote suave</div><div class="edr-muscle">Vuelta a zona 2 baja</div></div><span class="edr-chip b">Zona 2</span><span class="edr-sets">3 min</span><span class="edr-rest">Continuo</span></div>
+    <div class="ex-detail-row"><span class="edr-num">5</span><div><div class="edr-name">Enfriamiento caminata</div><div class="edr-muscle">Normalización FC</div></div><span class="edr-chip" style="background:rgba(255,255,255,.06);color:var(--mx)">Zona 1</span><span class="edr-sets">5 min</span><span class="edr-rest">Plano</span></div>
+    <div class="ai-adjust"><div class="ai-adj-head"><span class="mini-dot"></span>Ajuste IA para hoy</div><div class="ai-adj-body">Dado tu HRV bajo, reduce los intervalos de 10 a 6 repeticiones hoy. Prioriza mantener zona 2 puro en los 20 minutos centrales — esto optimiza oxidación de grasas sin estresar el sistema nervioso autónomo.</div></div>
+    <button class="start-btn" style="margin-top:14px;background:var(--b);border-color:var(--b)" onclick="">▶ Iniciar sesión ahora</button>
+  </div>
+
+  <div class="detail-panel" id="detail-r3" style="display:none">
+    <div class="dp-head"><div><div class="dp-title">Full Body HIIT — Detalle completo</div><div style="font-size:11px;color:var(--mx);margin-top:3px">Condicional · Sin equipamiento · 4 rondas</div></div><button class="dp-close" onclick="closeDetail('r3')">✕ Cerrar</button></div>
+    <div class="dp-stats">
+      <div class="dp-stat"><div class="dp-stat-val" style="color:#e05070">6</div><div class="dp-stat-label">Ejercicios</div></div>
+      <div class="dp-stat"><div class="dp-stat-val">30</div><div class="dp-stat-label">Minutos</div></div>
+      <div class="dp-stat"><div class="dp-stat-val o">380</div><div class="dp-stat-label">Kcal est.</div></div>
+      <div class="dp-stat"><div class="dp-stat-val" style="color:#e05070">4</div><div class="dp-stat-label">Rondas</div></div>
+    </div>
+    <div class="ex-detail-row"><span class="edr-num">1</span><div><div class="edr-name">Burpees con salto</div><div class="edr-muscle">Full body · cardiovascular</div></div><span class="edr-chip" style="background:rgba(220,50,80,.1);color:#e05070">Potencia</span><span class="edr-sets">40 s</span><span class="edr-rest">20 s</span></div>
+    <div class="ex-detail-row"><span class="edr-num">2</span><div><div class="edr-name">Mountain climbers</div><div class="edr-muscle">Core · caderas · cardio</div></div><span class="edr-chip o">Core</span><span class="edr-sets">40 s</span><span class="edr-rest">20 s</span></div>
+    <div class="ex-detail-row"><span class="edr-num">3</span><div><div class="edr-name">Squat jumps</div><div class="edr-muscle">Cuádriceps · glúteos · potencia</div></div><span class="edr-chip" style="background:rgba(220,50,80,.1);color:#e05070">Potencia</span><span class="edr-sets">40 s</span><span class="edr-rest">20 s</span></div>
+    <div class="ex-detail-row"><span class="edr-num">4</span><div><div class="edr-name">Push-ups explosivos</div><div class="edr-muscle">Pecho · tríceps · core</div></div><span class="edr-chip g">Fuerza</span><span class="edr-sets">40 s</span><span class="edr-rest">20 s</span></div>
+    <div class="ex-detail-row"><span class="edr-num">5</span><div><div class="edr-name">High knees</div><div class="edr-muscle">Cadera · cardio · coordinación</div></div><span class="edr-chip b">Cardio</span><span class="edr-sets">40 s</span><span class="edr-rest">20 s</span></div>
+    <div class="ex-detail-row"><span class="edr-num">6</span><div><div class="edr-name">Plank to push-up</div><div class="edr-muscle">Core · hombros · tríceps</div></div><span class="edr-chip o">Core</span><span class="edr-sets">40 s</span><span class="edr-rest">60 s*</span></div>
+    <div class="ai-adjust"><div class="ai-adj-head"><span class="mini-dot"></span>Ajuste IA para hoy</div><div class="ai-adj-body">Esta rutina no se recomienda hoy (HRV bajo + fatiga acumulada). Si decides hacerla igualmente, reduce a 2 rondas y omite burpees. Esta sesión está marcada para el sábado cuando la recuperación sea completa.</div></div>
+    <button class="start-btn" style="margin-top:14px;background:rgba(220,50,80,.15);color:#e05070;border:1px solid rgba(220,50,80,.3)">▶ Iniciar igual (no recomendado)</button>
+  </div>
+</div>
+
+<!-- ════════════════════════ PROGRESO ════════════════════════ -->
+<div id="page-progreso" class="page">
+  <div style="font-family:var(--font);font-size:20px;font-weight:800;margin-bottom:16px">Mi Progreso</div>
+  <div class="prog-header-row">
+    <div class="prog-kpi"><div class="prog-kpi-val" style="color:var(--g)">−4.2 kg</div><div class="prog-kpi-label">Desde inicio (8 sem)</div></div>
+    <div class="prog-kpi"><div class="prog-kpi-val" style="color:var(--o)">+3.1 kg</div><div class="prog-kpi-label">Masa muscular</div></div>
+    <div class="prog-kpi"><div class="prog-kpi-val">89%</div><div class="prog-kpi-label">Adherencia rutinas</div></div>
+  </div>
+  <div class="prog-grid">
+    <div class="prog-card">
+      <div class="card-title">Peso corporal (kg)</div>
+      <div class="months-chart">
+        <div class="mc-col"><div class="mc-bar" style="height:90%;background:rgba(255,255,255,.12)"></div><div class="mc-label">En</div></div>
+        <div class="mc-col"><div class="mc-bar" style="height:87%;background:rgba(255,255,255,.15)"></div><div class="mc-label">Fe</div></div>
+        <div class="mc-col"><div class="mc-bar" style="height:83%;background:rgba(57,217,106,.3)"></div><div class="mc-label">Ma</div></div>
+        <div class="mc-col"><div class="mc-bar" style="height:79%;background:rgba(57,217,106,.4)"></div><div class="mc-label">Ab</div></div>
+        <div class="mc-col"><div class="mc-bar" style="height:76%;background:var(--g)"></div><div class="mc-label">Hoy</div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:var(--mx)"><span>83.2 kg</span><span style="color:var(--g)">79.0 kg actual</span></div>
+    </div>
+
+    <div class="prog-card">
+      <div class="card-title">Récords personales</div>
+      <table class="stat-table">
+        <thead><tr><th>Ejercicio</th><th>Récord</th><th>Cambio</th></tr></thead>
+        <tbody>
+          <tr><td>Press banca</td><td>95 kg</td><td><span class="change-pos">+10 kg</span></td></tr>
+          <tr><td>Sentadilla</td><td>120 kg</td><td><span class="change-pos">+15 kg</span></td></tr>
+          <tr><td>Peso muerto</td><td>140 kg</td><td><span class="change-pos">+20 kg</span></td></tr>
+          <tr><td>Press militar</td><td>60 kg</td><td><span class="change-pos">+7 kg</span></td></tr>
+          <tr><td>Remo barra</td><td>80 kg</td><td><span class="change-pos">+10 kg</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prog-card full">
+      <div class="card-title">Actividad por semana (sesiones)</div>
+      <div style="display:flex;align-items:flex-end;gap:8px;height:80px;margin-top:8px">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;border-radius:4px 4px 0 0;height:50%;background:rgba(255,255,255,.1)"></div><div style="font-size:9px;color:var(--mx)">Sem 1</div></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;border-radius:4px 4px 0 0;height:60%;background:rgba(255,255,255,.15)"></div><div style="font-size:9px;color:var(--mx)">Sem 2</div></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;border-radius:4px 4px 0 0;height:80%;background:rgba(57,217,106,.35)"></div><div style="font-size:9px;color:var(--mx)">Sem 3</div></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;border-radius:4px 4px 0 0;height:90%;background:rgba(57,217,106,.5)"></div><div style="font-size:9px;color:var(--mx)">Sem 4</div></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;border-radius:4px 4px 0 0;height:70%;background:rgba(57,217,106,.4)"></div><div style="font-size:9px;color:var(--mx)">Sem 5</div></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;border-radius:4px 4px 0 0;height:100%;background:var(--g)"></div><div style="font-size:9px;color:var(--mx)">Sem 6</div></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;border-radius:4px 4px 0 0;height:85%;background:rgba(57,217,106,.6)"></div><div style="font-size:9px;color:var(--mx)">Sem 7</div></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;border-radius:4px 4px 0 0;height:55%;background:rgba(57,217,106,.4)"></div><div style="font-size:9px;color:var(--mx)">Sem 8</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ NUTRICION ════════════════════════ -->
+<div id="page-nutricion" class="page">
+  <div style="font-family:var(--font);font-size:20px;font-weight:800;margin-bottom:16px">Nutrición de hoy</div>
+  <div class="nut-header">
+    <div class="nut-ring-card">
+      <div class="big-ring">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="10"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="var(--g)" stroke-width="10" stroke-dasharray="213" stroke-dashoffset="68" stroke-linecap="round" transform="rotate(-90 50 50)"/>
+        </svg>
+        <div class="ring-center"><div class="ring-center-val">1,840</div><div class="ring-center-label">kcal</div></div>
+      </div>
+      <div class="macro-legend">
+        <div style="font-size:11px;color:var(--mx);margin-bottom:6px">Meta: 2,200 kcal · <span style="color:var(--g)">68% completado</span></div>
+        <div class="mac-item"><div class="mac-dot" style="background:var(--g)"></div><div class="mac-info">Proteína <span>164g / 200g</span></div></div>
+        <div class="mac-item"><div class="mac-dot" style="background:var(--b)"></div><div class="mac-info">Carbos <span>210g / 250g</span></div></div>
+        <div class="mac-item"><div class="mac-dot" style="background:var(--o)"></div><div class="mac-info">Grasas <span>52g / 70g</span></div></div>
+        <div class="mac-item"><div class="mac-dot" style="background:rgba(58,155,220,.5)"></div><div class="mac-info">Agua <span>1.8L / 2.5L</span></div></div>
+      </div>
+    </div>
+    <div class="nut-macros-card">
+      <div class="card-title">Desglose de macros</div>
+      <div class="macro-list">
+        <div class="macro-row"><div class="macro-head"><span class="macro-name">Proteína</span><span class="macro-nums" style="color:var(--g)">164 / 200g · 82%</span></div><div class="prog-track"><div class="prog-fill" style="width:82%;background:var(--g)"></div></div></div>
+        <div class="macro-row"><div class="macro-head"><span class="macro-name">Carbohidratos</span><span class="macro-nums" style="color:var(--b)">210 / 250g · 84%</span></div><div class="prog-track"><div class="prog-fill" style="width:84%;background:var(--b)"></div></div></div>
+        <div class="macro-row"><div class="macro-head"><span class="macro-name">Grasas</span><span class="macro-nums" style="color:var(--o)">52 / 70g · 74%</span></div><div class="prog-track"><div class="prog-fill" style="width:74%;background:var(--o)"></div></div></div>
+        <div class="macro-row"><div class="macro-head"><span class="macro-name">Fibra</span><span class="macro-nums">22 / 30g · 73%</span></div><div class="prog-track"><div class="prog-fill" style="width:73%;background:rgba(255,255,255,.3)"></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Comidas registradas hoy</div>
+    <div class="meal-list">
+      <div class="meal-card"><div class="meal-info"><div class="meal-name">Desayuno</div><div class="meal-time">07:30 · Avena + whey + plátano</div></div><div class="meal-macros"><div class="meal-macro"><strong>38g</strong>Prot</div><div class="meal-macro"><strong>72g</strong>Carb</div><div class="meal-macro"><strong>9g</strong>Gras</div></div><div class="meal-kcal">520</div></div>
+      <div class="meal-card"><div class="meal-info"><div class="meal-name">Almuerzo</div><div class="meal-time">13:00 · Arroz + pollo + brócoli</div></div><div class="meal-macros"><div class="meal-macro"><strong>52g</strong>Prot</div><div class="meal-macro"><strong>85g</strong>Carb</div><div class="meal-macro"><strong>14g</strong>Gras</div></div><div class="meal-kcal">680</div></div>
+      <div class="meal-card"><div class="meal-info"><div class="meal-name">Merienda</div><div class="meal-time">16:30 · Yogur griego + frutos secos</div></div><div class="meal-macros"><div class="meal-macro"><strong>24g</strong>Prot</div><div class="meal-macro"><strong>18g</strong>Carb</div><div class="meal-macro"><strong>16g</strong>Gras</div></div><div class="meal-kcal">310</div></div>
+      <div class="meal-card" style="opacity:.5"><div class="meal-info"><div class="meal-name" style="color:var(--mx)">Cena</div><div class="meal-time">20:00 · Pendiente</div></div><div class="meal-macros"></div><div style="font-size:11px;color:var(--mx)">Esperada: ~330 kcal</div></div>
+    </div>
+    <button class="add-meal-btn">+ Añadir comida</button>
+  </div>
+</div>
+
+<!-- ════════════════════════ WEARABLES ════════════════════════ -->
+<div id="page-wearables" class="page">
+  <div style="font-family:var(--font);font-size:20px;font-weight:800;margin-bottom:16px">Wearables y dispositivos</div>
+  <div class="wear-grid">
+    <div class="wear-card connected">
+      <div class="wear-icon" style="font-size:24px">⌚</div>
+      <div class="wear-name">Apple Watch</div>
+      <div class="wear-status"><span class="status-dot on"></span><span style="color:var(--g)">Conectado</span></div>
+      <div class="wear-sync">Última sync: hace 3 min</div>
+      <button class="wear-connect-btn connected">Sincronizado</button>
+    </div>
+    <div class="wear-card connected">
+      <div class="wear-icon" style="font-size:24px">💙</div>
+      <div class="wear-name">Fitbit Charge 6</div>
+      <div class="wear-status"><span class="status-dot on"></span><span style="color:var(--g)">Conectado</span></div>
+      <div class="wear-sync">Última sync: hace 8 min</div>
+      <button class="wear-connect-btn connected">Sincronizado</button>
+    </div>
+    <div class="wear-card">
+      <div class="wear-icon" style="font-size:24px">🏃</div>
+      <div class="wear-name">Google Fit</div>
+      <div class="wear-status"><span class="status-dot off"></span><span style="color:var(--mx)">Desconectado</span></div>
+      <div class="wear-sync">No sincronizado</div>
+      <button class="wear-connect-btn disconnected">Conectar</button>
+    </div>
+  </div>
+  <div class="metrics-live">
+    <div class="card-title">Métricas en vivo <span class="mini-dot"></span></div>
+    <div class="live-grid">
+      <div class="live-item"><div class="live-val" style="color:var(--o)">72</div><div class="live-label">FC actual (bpm)</div><div class="live-source">Apple Watch</div></div>
+      <div class="live-item"><div class="live-val" style="color:var(--g)">57</div><div class="live-label">HRV (ms)</div><div class="live-source">Fitbit</div></div>
+      <div class="live-item"><div class="live-val">8,240</div><div class="live-label">Pasos hoy</div><div class="live-source">Apple Watch</div></div>
+      <div class="live-item"><div class="live-val" style="color:var(--b)">96%</div><div class="live-label">SpO2</div><div class="live-source">Apple Watch</div></div>
+      <div class="live-item"><div class="live-val">6.1</div><div class="live-label">Horas sueño</div><div class="live-source">Fitbit</div></div>
+      <div class="live-item"><div class="live-val" style="color:var(--g)">340</div><div class="live-label">Kcal activas</div><div class="live-source">Apple Watch</div></div>
+      <div class="live-item"><div class="live-val" style="color:var(--o)">72%</div><div class="live-label">Carga muscular</div><div class="live-source">IA FitAI</div></div>
+      <div class="live-item"><div class="live-val">36.6°</div><div class="live-label">Temperatura piel</div><div class="live-source">Fitbit</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ PERFIL ════════════════════════ -->
+<div id="page-perfil" class="page">
+  <div style="font-family:var(--font);font-size:20px;font-weight:800;margin-bottom:16px">Mi Perfil</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div class="card">
+      <div class="card-title">Datos personales</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--brd)"><span style="color:var(--mx)">Nombre</span><span>Alejandro Martínez</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--brd)"><span style="color:var(--mx)">Edad</span><span>28 años</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--brd)"><span style="color:var(--mx)">Peso actual</span><span style="color:var(--g)">79.0 kg</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--brd)"><span style="color:var(--mx)">Altura</span><span>178 cm</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--brd)"><span style="color:var(--mx)">IMC</span><span>24.9</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0"><span style="color:var(--mx)">% Grasa corporal</span><span style="color:var(--o)">16.2%</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Objetivos IA</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+        <div style="background:var(--gd);border:1px solid var(--brd2);border-radius:8px;padding:10px"><div style="font-size:11px;font-weight:600;color:var(--g)">Objetivo principal</div><div style="font-size:12px;margin-top:3px">Recomposición corporal</div><div style="font-size:10px;color:var(--mx);margin-top:2px">Déficit: −350 kcal/día</div></div>
+        <div style="background:var(--s2);border:1px solid var(--brd);border-radius:8px;padding:10px"><div style="font-size:11px;font-weight:600;color:var(--o)">Objetivo secundario</div><div style="font-size:12px;margin-top:3px">Aumentar fuerza base</div><div style="font-size:10px;color:var(--mx);margin-top:2px">Press banca objetivo: 100 kg</div></div>
+        <div style="background:var(--s2);border:1px solid var(--brd);border-radius:8px;padding:10px"><div style="font-size:11px;font-weight:600;color:var(--b)">Nivel de experiencia</div><div style="font-size:12px;margin-top:3px">Intermedio-avanzado</div><div style="font-size:10px;color:var(--mx);margin-top:2px">3 años de entrenamiento</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (el) el.classList.add('active');
+}
+
+function openDetail(id) {
+  document.querySelectorAll('.detail-panel').forEach(p => p.style.display = 'none');
+  const dp = document.getElementById('detail-' + id);
+  if (dp) { dp.style.display = 'block'; dp.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+}
+function closeDetail(id) {
+  const dp = document.getElementById('detail-' + id);
+  if (dp) dp.style.display = 'none';
+}
+
+function filterRutinas(cat, btn) {
+  document.querySelectorAll('.rut-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.rut-card').forEach(c => {
+    if (cat === 'all' || c.dataset.cat === cat) c.style.display = '';
+    else c.style.display = 'none';
+  });
+}
+
+const days = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const months = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const now = new Date();
+const dl = document.getElementById('live-date');
+if (dl) dl.textContent = days[now.getDay()] + ', ' + now.getDate() + ' ' + months[now.getMonth()];
+</script>
